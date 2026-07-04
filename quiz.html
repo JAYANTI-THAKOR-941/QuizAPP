@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Python MCQ Quiz - Exception Handling, File Handling, Stack &amp; Queue</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--primary:#673ab7;--primary-light:#ede7f6;--primary-dark:#4527a0;--accent:#7c4dff;--correct:#43a047;--wrong:#e53935;--bg:#f0ebfa;--card-bg:#fff;--text:#1a1a2e;--subtext:#5f6368;--border:#e0d6f5;--shadow:0 2px 10px rgba(103,58,183,.1);--radius:16px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Roboto,sans-serif;background:var(--bg);min-height:100vh;padding:0 0 60px;}
+.quiz-header{background:linear-gradient(135deg,var(--primary-dark) 0%,var(--accent) 100%);color:#fff;padding:38px 24px 28px;border-bottom:6px solid #b39ddb;max-width:780px;margin:28px auto 0;border-radius:16px 16px 0 0;box-shadow:var(--shadow);}
+.quiz-header h1{font-family:"Google Sans",sans-serif;font-size:1.75rem;font-weight:700;margin-bottom:10px;}
+.quiz-header p{font-size:.97rem;opacity:.88;line-height:1.5;}
+.badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.bdg{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:30px;padding:4px 14px;font-size:.8rem;font-weight:500;}
+.section-card{max-width:780px;margin:18px auto 0;background:var(--card-bg);border-radius:16px;box-shadow:var(--shadow);padding:18px 28px 10px;border-left:6px solid var(--accent);}
+.section-title{font-family:"Google Sans",sans-serif;font-size:1.05rem;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:8px;}
+.qcard{max-width:780px;margin:12px auto 0;background:var(--card-bg);border-radius:16px;box-shadow:var(--shadow);padding:24px 28px 22px;border:1.5px solid var(--border);transition:box-shadow .2s;}
+.qcard:hover{box-shadow:0 4px 18px rgba(103,58,183,.14);}
+.q-num{font-size:.77rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.q-text{font-size:1rem;font-weight:500;color:var(--text);margin-bottom:14px;line-height:1.55;}
+.code-block{background:#1e1e2e;color:#cdd6f4;border-radius:10px;padding:13px 17px;font-family:"Courier New",monospace;font-size:.87rem;margin:10px 0 14px;line-height:1.65;overflow-x:auto;white-space:pre;border-left:3px solid var(--accent);}
+.options{display:flex;flex-direction:column;gap:9px;}
+.option-label{display:flex;align-items:center;gap:12px;padding:11px 16px;border:1.8px solid var(--border);border-radius:10px;cursor:pointer;transition:all .18s;font-size:.95rem;color:var(--text);user-select:none;}
+.option-label:hover{background:var(--primary-light);border-color:var(--primary);}
+.option-label input{display:none;}
+.oc{width:20px;height:20px;border-radius:50%;border:2px solid #b39ddb;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s;}
+.option-label.selected .oc{background:var(--primary);border-color:var(--primary);}
+.option-label.selected .oc::after,.option-label.correct-ans .oc::after,.option-label.wrong-ans .oc::after{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;display:block;}
+.option-label.selected .oc::after{background:#fff;}
+.option-label.selected{background:var(--primary-light);border-color:var(--primary);font-weight:500;}
+.option-label.correct-ans{background:#e8f5e9;border-color:var(--correct);color:var(--correct);font-weight:600;}
+.option-label.wrong-ans{background:#ffebee;border-color:var(--wrong);color:var(--wrong);}
+.option-label.correct-ans .oc,.option-label.wrong-ans .oc{border-color:currentColor;}
+.abadge{display:inline-block;margin-top:10px;font-size:.8rem;font-weight:600;padding:3px 12px;border-radius:20px;}
+.bc{background:#e8f5e9;color:var(--correct);}
+.bw{background:#ffebee;color:var(--wrong);}
+.bs{background:#f5f5f5;color:#9e9e9e;}
+.prog-wrap{max-width:780px;margin:20px auto 0;padding:0 4px;}
+.prog-info{display:flex;justify-content:space-between;font-size:.82rem;color:var(--subtext);margin-bottom:6px;font-weight:500;}
+.prog-bg{background:#e0d6f5;border-radius:10px;height:8px;overflow:hidden;}
+.prog-fill{background:linear-gradient(90deg,var(--primary),var(--accent));height:100%;border-radius:10px;transition:width .4s ease;width:0%;}
+.sub-wrap{max-width:780px;margin:26px auto 0;text-align:center;}
+#submitBtn{background:linear-gradient(135deg,var(--primary-dark),var(--accent));color:#fff;border:none;border-radius:30px;padding:14px 52px;font-size:1.05rem;font-weight:600;cursor:pointer;box-shadow:0 4px 18px rgba(103,58,183,.35);transition:all .2s;letter-spacing:.5px;}
+#submitBtn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(103,58,183,.45);}
+#submitBtn:disabled{opacity:.7;cursor:not-allowed;transform:none;}
+#resultPanel{display:none;max-width:780px;margin:28px auto 0;background:var(--card-bg);border-radius:16px;box-shadow:0 6px 32px rgba(103,58,183,.15);padding:38px 32px 36px;text-align:center;border:2px solid var(--border);}
+.r-emoji{font-size:4rem;margin-bottom:10px;}
+.r-title{font-family:"Google Sans",sans-serif;font-size:1.6rem;font-weight:700;color:var(--primary-dark);margin-bottom:8px;}
+.r-score{font-size:3.5rem;font-weight:700;background:linear-gradient(135deg,var(--primary-dark),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:6px 0;}
+.r-sub{color:var(--subtext);font-size:.97rem;margin-bottom:22px;}
+.stats-row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:24px;}
+.sbox{background:#f3f4f6;border-radius:12px;padding:14px 24px;min-width:110px;}
+.sbox .sv{font-size:1.7rem;font-weight:700;}
+.sbox .sl{font-size:.78rem;color:var(--subtext);margin-top:2px;font-weight:500;}
+.sc .sv{color:var(--correct);}
+.sw .sv{color:var(--wrong);}
+.sk .sv{color:#f57c00;}
+.r-msg{font-size:1rem;font-weight:500;padding:13px 22px;border-radius:12px;display:inline-block;margin-bottom:22px;}
+.ga{background:#e8f5e9;color:#2e7d32;}
+.gb{background:#e3f2fd;color:#1565c0;}
+.gc{background:#fff3e0;color:#e65100;}
+.gd{background:#ffebee;color:#b71c1c;}
+.sec-scores{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:22px;}
+.sec-box{background:var(--primary-light);border-radius:10px;padding:10px 18px;font-size:.88rem;font-weight:600;color:var(--primary-dark);min-width:140px;}
+.sec-box span{font-size:1.2rem;color:var(--accent);}
+#retryBtn{background:#fff;border:2px solid var(--primary);color:var(--primary);border-radius:30px;padding:11px 40px;font-size:.97rem;font-weight:600;cursor:pointer;transition:all .2s;margin-top:6px;}
+#retryBtn:hover{background:var(--primary-light);}
+.sticky-prog{position:sticky;top:0;z-index:100;background:rgba(240,235,250,.96);backdrop-filter:blur(6px);padding:8px 0 6px;border-bottom:1px solid var(--border);}
+@media(max-width:600px){.quiz-header,.section-card,.qcard,.sub-wrap,.prog-wrap,#resultPanel{margin-left:10px;margin-right:10px;}}
+</style>
+</head>
+<body>
+<div class="sticky-prog">
+  <div class="prog-wrap" style="margin-top:0;">
+    <div class="prog-info"><span id="progressText">0 / 50 answered</span><span id="progressPct">0%</span></div>
+    <div class="prog-bg"><div class="prog-fill" id="progressFill"></div></div>
+  </div>
+</div>
+<div class="quiz-header">
+  <h1>&#x1F40D; Python MCQ Quiz</h1>
+  <p>Test your knowledge on Python concepts. Choose the best answer for each question and submit to see your final score!</p>
+  <div class="badge-row">
+    <span class="bdg">&#x1F6E1; Exception Handling</span>
+    <span class="bdg">&#x1F4C1; File Handling</span>
+    <span class="bdg">&#x1F4DA; Stack &amp; Queue</span>
+    <span class="bdg">50 Questions</span>
+  </div>
+</div>
+<form id="quizForm" onsubmit="return false;">
+<div class="section-card">
+  <div class="section-title">&#x1F6E1; Section A: Exception Handling (Q1&ndash;15)</div>
+</div>
+<div class="qcard" id="qcard-1">
+  <div class="q-num">Question 1 of 50</div>
+  <div class="q-text">Which keyword is used to handle exceptions in Python?</div>
+  <div class="options" id="opts-1">
+    <label class="option-label" id="q1-A"><input type="radio" name="q1" value="A"/><span class="oc"></span>A) catch</label>
+    <label class="option-label" id="q1-B"><input type="radio" name="q1" value="B"/><span class="oc"></span>B) except</label>
+    <label class="option-label" id="q1-C"><input type="radio" name="q1" value="C"/><span class="oc"></span>C) error</label>
+    <label class="option-label" id="q1-D"><input type="radio" name="q1" value="D"/><span class="oc"></span>D) finally</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-2">
+  <div class="q-num">Question 2 of 50</div>
+  <div class="q-text">Which block contains the code that may generate an exception?</div>
+  <div class="options" id="opts-2">
+    <label class="option-label" id="q2-A"><input type="radio" name="q2" value="A"/><span class="oc"></span>A) else</label>
+    <label class="option-label" id="q2-B"><input type="radio" name="q2" value="B"/><span class="oc"></span>B) finally</label>
+    <label class="option-label" id="q2-C"><input type="radio" name="q2" value="C"/><span class="oc"></span>C) try</label>
+    <label class="option-label" id="q2-D"><input type="radio" name="q2" value="D"/><span class="oc"></span>D) except</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-3">
+  <div class="q-num">Question 3 of 50</div>
+  <div class="q-text">Which exception occurs when a number is divided by zero?</div>
+  <div class="options" id="opts-3">
+    <label class="option-label" id="q3-A"><input type="radio" name="q3" value="A"/><span class="oc"></span>A) ValueError</label>
+    <label class="option-label" id="q3-B"><input type="radio" name="q3" value="B"/><span class="oc"></span>B) ZeroDivisionError</label>
+    <label class="option-label" id="q3-C"><input type="radio" name="q3" value="C"/><span class="oc"></span>C) TypeError</label>
+    <label class="option-label" id="q3-D"><input type="radio" name="q3" value="D"/><span class="oc"></span>D) NameError</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-4">
+  <div class="q-num">Question 4 of 50</div>
+  <div class="q-text">Which exception is raised when invalid input is converted using <code>int()</code>?</div>
+  <div class="options" id="opts-4">
+    <label class="option-label" id="q4-A"><input type="radio" name="q4" value="A"/><span class="oc"></span>A) IndexError</label>
+    <label class="option-label" id="q4-B"><input type="radio" name="q4" value="B"/><span class="oc"></span>B) ValueError</label>
+    <label class="option-label" id="q4-C"><input type="radio" name="q4" value="C"/><span class="oc"></span>C) TypeError</label>
+    <label class="option-label" id="q4-D"><input type="radio" name="q4" value="D"/><span class="oc"></span>D) NameError</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-5">
+  <div class="q-num">Question 5 of 50</div>
+  <div class="q-text">Which block always executes whether an exception occurs or not?</div>
+  <div class="options" id="opts-5">
+    <label class="option-label" id="q5-A"><input type="radio" name="q5" value="A"/><span class="oc"></span>A) else</label>
+    <label class="option-label" id="q5-B"><input type="radio" name="q5" value="B"/><span class="oc"></span>B) except</label>
+    <label class="option-label" id="q5-C"><input type="radio" name="q5" value="C"/><span class="oc"></span>C) finally</label>
+    <label class="option-label" id="q5-D"><input type="radio" name="q5" value="D"/><span class="oc"></span>D) try</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-6">
+  <div class="q-num">Question 6 of 50</div>
+  <div class="q-text">Which keyword is used to generate an exception manually?</div>
+  <div class="options" id="opts-6">
+    <label class="option-label" id="q6-A"><input type="radio" name="q6" value="A"/><span class="oc"></span>A) throw</label>
+    <label class="option-label" id="q6-B"><input type="radio" name="q6" value="B"/><span class="oc"></span>B) raise</label>
+    <label class="option-label" id="q6-C"><input type="radio" name="q6" value="C"/><span class="oc"></span>C) except</label>
+    <label class="option-label" id="q6-D"><input type="radio" name="q6" value="D"/><span class="oc"></span>D) error</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-7">
+  <div class="q-num">Question 7 of 50</div>
+  <div class="q-text">Which block executes only if no exception occurs?</div>
+  <div class="options" id="opts-7">
+    <label class="option-label" id="q7-A"><input type="radio" name="q7" value="A"/><span class="oc"></span>A) finally</label>
+    <label class="option-label" id="q7-B"><input type="radio" name="q7" value="B"/><span class="oc"></span>B) else</label>
+    <label class="option-label" id="q7-C"><input type="radio" name="q7" value="C"/><span class="oc"></span>C) except</label>
+    <label class="option-label" id="q7-D"><input type="radio" name="q7" value="D"/><span class="oc"></span>D) try</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-8">
+  <div class="q-num">Question 8 of 50</div>
+  <div class="q-text">Which exception occurs when a variable is not defined?</div>
+  <div class="options" id="opts-8">
+    <label class="option-label" id="q8-A"><input type="radio" name="q8" value="A"/><span class="oc"></span>A) ValueError</label>
+    <label class="option-label" id="q8-B"><input type="radio" name="q8" value="B"/><span class="oc"></span>B) NameError</label>
+    <label class="option-label" id="q8-C"><input type="radio" name="q8" value="C"/><span class="oc"></span>C) IndexError</label>
+    <label class="option-label" id="q8-D"><input type="radio" name="q8" value="D"/><span class="oc"></span>D) TypeError</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-9">
+  <div class="q-num">Question 9 of 50</div>
+  <div class="q-text">Which exception occurs when a list index is out of range?</div>
+  <div class="options" id="opts-9">
+    <label class="option-label" id="q9-A"><input type="radio" name="q9" value="A"/><span class="oc"></span>A) IndexError</label>
+    <label class="option-label" id="q9-B"><input type="radio" name="q9" value="B"/><span class="oc"></span>B) TypeError</label>
+    <label class="option-label" id="q9-C"><input type="radio" name="q9" value="C"/><span class="oc"></span>C) ValueError</label>
+    <label class="option-label" id="q9-D"><input type="radio" name="q9" value="D"/><span class="oc"></span>D) NameError</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-10">
+  <div class="q-num">Question 10 of 50</div>
+  <div class="q-text">Which exception occurs when incompatible data types are used?</div>
+  <div class="options" id="opts-10">
+    <label class="option-label" id="q10-A"><input type="radio" name="q10" value="A"/><span class="oc"></span>A) NameError</label>
+    <label class="option-label" id="q10-B"><input type="radio" name="q10" value="B"/><span class="oc"></span>B) TypeError</label>
+    <label class="option-label" id="q10-C"><input type="radio" name="q10" value="C"/><span class="oc"></span>C) IndexError</label>
+    <label class="option-label" id="q10-D"><input type="radio" name="q10" value="D"/><span class="oc"></span>D) ValueError</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-11">
+  <div class="q-num">Question 11 of 50</div>
+  <div class="q-text">Multiple exceptions can be handled using:</div>
+  <div class="options" id="opts-11">
+    <label class="option-label" id="q11-A"><input type="radio" name="q11" value="A"/><span class="oc"></span>A) One except block</label>
+    <label class="option-label" id="q11-B"><input type="radio" name="q11" value="B"/><span class="oc"></span>B) Multiple except blocks</label>
+    <label class="option-label" id="q11-C"><input type="radio" name="q11" value="C"/><span class="oc"></span>C) One finally block</label>
+    <label class="option-label" id="q11-D"><input type="radio" name="q11" value="D"/><span class="oc"></span>D) One else block</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-12">
+  <div class="q-num">Question 12 of 50</div>
+  <div class="q-text">Which of the following is <strong>not</strong> an exception?</div>
+  <div class="options" id="opts-12">
+    <label class="option-label" id="q12-A"><input type="radio" name="q12" value="A"/><span class="oc"></span>A) ValueError</label>
+    <label class="option-label" id="q12-B"><input type="radio" name="q12" value="B"/><span class="oc"></span>B) ZeroDivisionError</label>
+    <label class="option-label" id="q12-C"><input type="radio" name="q12" value="C"/><span class="oc"></span>C) IndexError</label>
+    <label class="option-label" id="q12-D"><input type="radio" name="q12" value="D"/><span class="oc"></span>D) PrintError</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-13">
+  <div class="q-num">Question 13 of 50</div>
+  <div class="q-text">Which keyword starts exception handling?</div>
+  <div class="options" id="opts-13">
+    <label class="option-label" id="q13-A"><input type="radio" name="q13" value="A"/><span class="oc"></span>A) if</label>
+    <label class="option-label" id="q13-B"><input type="radio" name="q13" value="B"/><span class="oc"></span>B) while</label>
+    <label class="option-label" id="q13-C"><input type="radio" name="q13" value="C"/><span class="oc"></span>C) try</label>
+    <label class="option-label" id="q13-D"><input type="radio" name="q13" value="D"/><span class="oc"></span>D) for</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-14">
+  <div class="q-num">Question 14 of 50</div>
+  <div class="q-text">Which statement is used after the <code>try</code> block?</div>
+  <div class="options" id="opts-14">
+    <label class="option-label" id="q14-A"><input type="radio" name="q14" value="A"/><span class="oc"></span>A) catch</label>
+    <label class="option-label" id="q14-B"><input type="radio" name="q14" value="B"/><span class="oc"></span>B) except</label>
+    <label class="option-label" id="q14-C"><input type="radio" name="q14" value="C"/><span class="oc"></span>C) break</label>
+    <label class="option-label" id="q14-D"><input type="radio" name="q14" value="D"/><span class="oc"></span>D) continue</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-15">
+  <div class="q-num">Question 15 of 50</div>
+  <div class="q-text">Why is exception handling used?</div>
+  <div class="options" id="opts-15">
+    <label class="option-label" id="q15-A"><input type="radio" name="q15" value="A"/><span class="oc"></span>A) To increase memory</label>
+    <label class="option-label" id="q15-B"><input type="radio" name="q15" value="B"/><span class="oc"></span>B) To handle runtime errors</label>
+    <label class="option-label" id="q15-C"><input type="radio" name="q15" value="C"/><span class="oc"></span>C) To create variables</label>
+    <label class="option-label" id="q15-D"><input type="radio" name="q15" value="D"/><span class="oc"></span>D) To define functions</label>
+  </div>
+</div>
+<div class="section-card">
+  <div class="section-title">&#x1F4C1; Section B: File Handling (Q16&ndash;30)</div>
+</div>
+<div class="qcard" id="qcard-16">
+  <div class="q-num">Question 16 of 50</div>
+  <div class="q-text">Which function is used to open a file in Python?</div>
+  <div class="options" id="opts-16">
+    <label class="option-label" id="q16-A"><input type="radio" name="q16" value="A"/><span class="oc"></span>A) file()</label>
+    <label class="option-label" id="q16-B"><input type="radio" name="q16" value="B"/><span class="oc"></span>B) open()</label>
+    <label class="option-label" id="q16-C"><input type="radio" name="q16" value="C"/><span class="oc"></span>C) fopen()</label>
+    <label class="option-label" id="q16-D"><input type="radio" name="q16" value="D"/><span class="oc"></span>D) create()</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-17">
+  <div class="q-num">Question 17 of 50</div>
+  <div class="q-text">Which mode is used to read a file?</div>
+  <div class="options" id="opts-17">
+    <label class="option-label" id="q17-A"><input type="radio" name="q17" value="A"/><span class="oc"></span>A) w</label>
+    <label class="option-label" id="q17-B"><input type="radio" name="q17" value="B"/><span class="oc"></span>B) a</label>
+    <label class="option-label" id="q17-C"><input type="radio" name="q17" value="C"/><span class="oc"></span>C) r</label>
+    <label class="option-label" id="q17-D"><input type="radio" name="q17" value="D"/><span class="oc"></span>D) x</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-18">
+  <div class="q-num">Question 18 of 50</div>
+  <div class="q-text">Which mode is used to write data into a file?</div>
+  <div class="options" id="opts-18">
+    <label class="option-label" id="q18-A"><input type="radio" name="q18" value="A"/><span class="oc"></span>A) r</label>
+    <label class="option-label" id="q18-B"><input type="radio" name="q18" value="B"/><span class="oc"></span>B) w</label>
+    <label class="option-label" id="q18-C"><input type="radio" name="q18" value="C"/><span class="oc"></span>C) a</label>
+    <label class="option-label" id="q18-D"><input type="radio" name="q18" value="D"/><span class="oc"></span>D) rb</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-19">
+  <div class="q-num">Question 19 of 50</div>
+  <div class="q-text">Which mode is used to append data to a file?</div>
+  <div class="options" id="opts-19">
+    <label class="option-label" id="q19-A"><input type="radio" name="q19" value="A"/><span class="oc"></span>A) w</label>
+    <label class="option-label" id="q19-B"><input type="radio" name="q19" value="B"/><span class="oc"></span>B) r</label>
+    <label class="option-label" id="q19-C"><input type="radio" name="q19" value="C"/><span class="oc"></span>C) a</label>
+    <label class="option-label" id="q19-D"><input type="radio" name="q19" value="D"/><span class="oc"></span>D) x</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-20">
+  <div class="q-num">Question 20 of 50</div>
+  <div class="q-text">Which function reads the complete file?</div>
+  <div class="options" id="opts-20">
+    <label class="option-label" id="q20-A"><input type="radio" name="q20" value="A"/><span class="oc"></span>A) read()</label>
+    <label class="option-label" id="q20-B"><input type="radio" name="q20" value="B"/><span class="oc"></span>B) readline()</label>
+    <label class="option-label" id="q20-C"><input type="radio" name="q20" value="C"/><span class="oc"></span>C) readlines()</label>
+    <label class="option-label" id="q20-D"><input type="radio" name="q20" value="D"/><span class="oc"></span>D) write()</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-21">
+  <div class="q-num">Question 21 of 50</div>
+  <div class="q-text">Which function reads one line from a file?</div>
+  <div class="options" id="opts-21">
+    <label class="option-label" id="q21-A"><input type="radio" name="q21" value="A"/><span class="oc"></span>A) read()</label>
+    <label class="option-label" id="q21-B"><input type="radio" name="q21" value="B"/><span class="oc"></span>B) readline()</label>
+    <label class="option-label" id="q21-C"><input type="radio" name="q21" value="C"/><span class="oc"></span>C) readlines()</label>
+    <label class="option-label" id="q21-D"><input type="radio" name="q21" value="D"/><span class="oc"></span>D) write()</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-22">
+  <div class="q-num">Question 22 of 50</div>
+  <div class="q-text">Which function reads all lines as a list?</div>
+  <div class="options" id="opts-22">
+    <label class="option-label" id="q22-A"><input type="radio" name="q22" value="A"/><span class="oc"></span>A) read()</label>
+    <label class="option-label" id="q22-B"><input type="radio" name="q22" value="B"/><span class="oc"></span>B) readline()</label>
+    <label class="option-label" id="q22-C"><input type="radio" name="q22" value="C"/><span class="oc"></span>C) readlines()</label>
+    <label class="option-label" id="q22-D"><input type="radio" name="q22" value="D"/><span class="oc"></span>D) write()</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-23">
+  <div class="q-num">Question 23 of 50</div>
+  <div class="q-text">Which function writes data into a file?</div>
+  <div class="options" id="opts-23">
+    <label class="option-label" id="q23-A"><input type="radio" name="q23" value="A"/><span class="oc"></span>A) append()</label>
+    <label class="option-label" id="q23-B"><input type="radio" name="q23" value="B"/><span class="oc"></span>B) write()</label>
+    <label class="option-label" id="q23-C"><input type="radio" name="q23" value="C"/><span class="oc"></span>C) read()</label>
+    <label class="option-label" id="q23-D"><input type="radio" name="q23" value="D"/><span class="oc"></span>D) input()</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-24">
+  <div class="q-num">Question 24 of 50</div>
+  <div class="q-text">Which function closes a file?</div>
+  <div class="options" id="opts-24">
+    <label class="option-label" id="q24-A"><input type="radio" name="q24" value="A"/><span class="oc"></span>A) stop()</label>
+    <label class="option-label" id="q24-B"><input type="radio" name="q24" value="B"/><span class="oc"></span>B) close()</label>
+    <label class="option-label" id="q24-C"><input type="radio" name="q24" value="C"/><span class="oc"></span>C) end()</label>
+    <label class="option-label" id="q24-D"><input type="radio" name="q24" value="D"/><span class="oc"></span>D) finish()</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-25">
+  <div class="q-num">Question 25 of 50</div>
+  <div class="q-text">Which mode creates a new file only if it does not exist?</div>
+  <div class="options" id="opts-25">
+    <label class="option-label" id="q25-A"><input type="radio" name="q25" value="A"/><span class="oc"></span>A) w</label>
+    <label class="option-label" id="q25-B"><input type="radio" name="q25" value="B"/><span class="oc"></span>B) a</label>
+    <label class="option-label" id="q25-C"><input type="radio" name="q25" value="C"/><span class="oc"></span>C) r</label>
+    <label class="option-label" id="q25-D"><input type="radio" name="q25" value="D"/><span class="oc"></span>D) x</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-26">
+  <div class="q-num">Question 26 of 50</div>
+  <div class="q-text">Which file mode deletes previous data before writing?</div>
+  <div class="options" id="opts-26">
+    <label class="option-label" id="q26-A"><input type="radio" name="q26" value="A"/><span class="oc"></span>A) w</label>
+    <label class="option-label" id="q26-B"><input type="radio" name="q26" value="B"/><span class="oc"></span>B) a</label>
+    <label class="option-label" id="q26-C"><input type="radio" name="q26" value="C"/><span class="oc"></span>C) r</label>
+    <label class="option-label" id="q26-D"><input type="radio" name="q26" value="D"/><span class="oc"></span>D) rb</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-27">
+  <div class="q-num">Question 27 of 50</div>
+  <div class="q-text">Which method returns the current file pointer position?</div>
+  <div class="options" id="opts-27">
+    <label class="option-label" id="q27-A"><input type="radio" name="q27" value="A"/><span class="oc"></span>A) seek()</label>
+    <label class="option-label" id="q27-B"><input type="radio" name="q27" value="B"/><span class="oc"></span>B) tell()</label>
+    <label class="option-label" id="q27-C"><input type="radio" name="q27" value="C"/><span class="oc"></span>C) read()</label>
+    <label class="option-label" id="q27-D"><input type="radio" name="q27" value="D"/><span class="oc"></span>D) write()</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-28">
+  <div class="q-num">Question 28 of 50</div>
+  <div class="q-text">Which method changes the file pointer position?</div>
+  <div class="options" id="opts-28">
+    <label class="option-label" id="q28-A"><input type="radio" name="q28" value="A"/><span class="oc"></span>A) tell()</label>
+    <label class="option-label" id="q28-B"><input type="radio" name="q28" value="B"/><span class="oc"></span>B) seek()</label>
+    <label class="option-label" id="q28-C"><input type="radio" name="q28" value="C"/><span class="oc"></span>C) move()</label>
+    <label class="option-label" id="q28-D"><input type="radio" name="q28" value="D"/><span class="oc"></span>D) jump()</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-29">
+  <div class="q-num">Question 29 of 50</div>
+  <div class="q-text">Which statement automatically closes a file?</div>
+  <div class="options" id="opts-29">
+    <label class="option-label" id="q29-A"><input type="radio" name="q29" value="A"/><span class="oc"></span>A) open()</label>
+    <label class="option-label" id="q29-B"><input type="radio" name="q29" value="B"/><span class="oc"></span>B) with open()</label>
+    <label class="option-label" id="q29-C"><input type="radio" name="q29" value="C"/><span class="oc"></span>C) read()</label>
+    <label class="option-label" id="q29-D"><input type="radio" name="q29" value="D"/><span class="oc"></span>D) write()</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-30">
+  <div class="q-num">Question 30 of 50</div>
+  <div class="q-text">Which file mode allows both reading and writing?</div>
+  <div class="options" id="opts-30">
+    <label class="option-label" id="q30-A"><input type="radio" name="q30" value="A"/><span class="oc"></span>A) r+</label>
+    <label class="option-label" id="q30-B"><input type="radio" name="q30" value="B"/><span class="oc"></span>B) r</label>
+    <label class="option-label" id="q30-C"><input type="radio" name="q30" value="C"/><span class="oc"></span>C) w</label>
+    <label class="option-label" id="q30-D"><input type="radio" name="q30" value="D"/><span class="oc"></span>D) a</label>
+  </div>
+</div>
+<div class="section-card">
+  <div class="section-title">&#x1F4DA; Section C: Stack &amp; Queue (Q31&ndash;40)</div>
+</div>
+<div class="qcard" id="qcard-31">
+  <div class="q-num">Question 31 of 50</div>
+  <div class="q-text">Stack follows which principle?</div>
+  <div class="options" id="opts-31">
+    <label class="option-label" id="q31-A"><input type="radio" name="q31" value="A"/><span class="oc"></span>A) FIFO</label>
+    <label class="option-label" id="q31-B"><input type="radio" name="q31" value="B"/><span class="oc"></span>B) LIFO</label>
+    <label class="option-label" id="q31-C"><input type="radio" name="q31" value="C"/><span class="oc"></span>C) FILO</label>
+    <label class="option-label" id="q31-D"><input type="radio" name="q31" value="D"/><span class="oc"></span>D) Random</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-32">
+  <div class="q-num">Question 32 of 50</div>
+  <div class="q-text">Queue follows which principle?</div>
+  <div class="options" id="opts-32">
+    <label class="option-label" id="q32-A"><input type="radio" name="q32" value="A"/><span class="oc"></span>A) LIFO</label>
+    <label class="option-label" id="q32-B"><input type="radio" name="q32" value="B"/><span class="oc"></span>B) FIFO</label>
+    <label class="option-label" id="q32-C"><input type="radio" name="q32" value="C"/><span class="oc"></span>C) FILO</label>
+    <label class="option-label" id="q32-D"><input type="radio" name="q32" value="D"/><span class="oc"></span>D) Random</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-33">
+  <div class="q-num">Question 33 of 50</div>
+  <div class="q-text">Which method is used to insert an element into a stack?</div>
+  <div class="options" id="opts-33">
+    <label class="option-label" id="q33-A"><input type="radio" name="q33" value="A"/><span class="oc"></span>A) append()</label>
+    <label class="option-label" id="q33-B"><input type="radio" name="q33" value="B"/><span class="oc"></span>B) insert()</label>
+    <label class="option-label" id="q33-C"><input type="radio" name="q33" value="C"/><span class="oc"></span>C) add()</label>
+    <label class="option-label" id="q33-D"><input type="radio" name="q33" value="D"/><span class="oc"></span>D) push()</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-34">
+  <div class="q-num">Question 34 of 50</div>
+  <div class="q-text">Which method removes the top element of a stack?</div>
+  <div class="options" id="opts-34">
+    <label class="option-label" id="q34-A"><input type="radio" name="q34" value="A"/><span class="oc"></span>A) remove()</label>
+    <label class="option-label" id="q34-B"><input type="radio" name="q34" value="B"/><span class="oc"></span>B) delete()</label>
+    <label class="option-label" id="q34-C"><input type="radio" name="q34" value="C"/><span class="oc"></span>C) pop()</label>
+    <label class="option-label" id="q34-D"><input type="radio" name="q34" value="D"/><span class="oc"></span>D) clear()</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-35">
+  <div class="q-num">Question 35 of 50</div>
+  <div class="q-text">Insertion in a queue is called:</div>
+  <div class="options" id="opts-35">
+    <label class="option-label" id="q35-A"><input type="radio" name="q35" value="A"/><span class="oc"></span>A) Push</label>
+    <label class="option-label" id="q35-B"><input type="radio" name="q35" value="B"/><span class="oc"></span>B) Pop</label>
+    <label class="option-label" id="q35-C"><input type="radio" name="q35" value="C"/><span class="oc"></span>C) Enqueue</label>
+    <label class="option-label" id="q35-D"><input type="radio" name="q35" value="D"/><span class="oc"></span>D) Dequeue</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-36">
+  <div class="q-num">Question 36 of 50</div>
+  <div class="q-text">Deletion from a queue is called:</div>
+  <div class="options" id="opts-36">
+    <label class="option-label" id="q36-A"><input type="radio" name="q36" value="A"/><span class="oc"></span>A) Push</label>
+    <label class="option-label" id="q36-B"><input type="radio" name="q36" value="B"/><span class="oc"></span>B) Pop</label>
+    <label class="option-label" id="q36-C"><input type="radio" name="q36" value="C"/><span class="oc"></span>C) Enqueue</label>
+    <label class="option-label" id="q36-D"><input type="radio" name="q36" value="D"/><span class="oc"></span>D) Dequeue</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-37">
+  <div class="q-num">Question 37 of 50</div>
+  <div class="q-text">Which method is commonly used to insert an element into a queue?</div>
+  <div class="options" id="opts-37">
+    <label class="option-label" id="q37-A"><input type="radio" name="q37" value="A"/><span class="oc"></span>A) append()</label>
+    <label class="option-label" id="q37-B"><input type="radio" name="q37" value="B"/><span class="oc"></span>B) pop()</label>
+    <label class="option-label" id="q37-C"><input type="radio" name="q37" value="C"/><span class="oc"></span>C) remove()</label>
+    <label class="option-label" id="q37-D"><input type="radio" name="q37" value="D"/><span class="oc"></span>D) clear()</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-38">
+  <div class="q-num">Question 38 of 50</div>
+  <div class="q-text">Which statement removes the first element from a queue?</div>
+  <div class="options" id="opts-38">
+    <label class="option-label" id="q38-A"><input type="radio" name="q38" value="A"/><span class="oc"></span>A) pop()</label>
+    <label class="option-label" id="q38-B"><input type="radio" name="q38" value="B"/><span class="oc"></span>B) pop(0)</label>
+    <label class="option-label" id="q38-C"><input type="radio" name="q38" value="C"/><span class="oc"></span>C) remove(0)</label>
+    <label class="option-label" id="q38-D"><input type="radio" name="q38" value="D"/><span class="oc"></span>D) delete(0)</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-39">
+  <div class="q-num">Question 39 of 50</div>
+  <div class="q-text">Overflow occurs when:</div>
+  <div class="options" id="opts-39">
+    <label class="option-label" id="q39-A"><input type="radio" name="q39" value="A"/><span class="oc"></span>A) Stack is empty</label>
+    <label class="option-label" id="q39-B"><input type="radio" name="q39" value="B"/><span class="oc"></span>B) Stack is full</label>
+    <label class="option-label" id="q39-C"><input type="radio" name="q39" value="C"/><span class="oc"></span>C) Queue is empty</label>
+    <label class="option-label" id="q39-D"><input type="radio" name="q39" value="D"/><span class="oc"></span>D) File is empty</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-40">
+  <div class="q-num">Question 40 of 50</div>
+  <div class="q-text">Underflow occurs when:</div>
+  <div class="options" id="opts-40">
+    <label class="option-label" id="q40-A"><input type="radio" name="q40" value="A"/><span class="oc"></span>A) Stack is full</label>
+    <label class="option-label" id="q40-B"><input type="radio" name="q40" value="B"/><span class="oc"></span>B) Stack is empty</label>
+    <label class="option-label" id="q40-C"><input type="radio" name="q40" value="C"/><span class="oc"></span>C) Queue is full</label>
+    <label class="option-label" id="q40-D"><input type="radio" name="q40" value="D"/><span class="oc"></span>D) File is missing</label>
+  </div>
+</div>
+<div class="section-card">
+  <div class="section-title">&#x1F4BB; Section D: Code-Based MCQs (Q41&ndash;50)</div>
+</div>
+<div class="qcard" id="qcard-41">
+  <div class="q-num">Question 41 of 50</div>
+  <div class="q-text">What will be the output of the following code?</div>
+  <div class="code-block">try:
+   print(10/0)
+except ZeroDivisionError:
+   print("Error")</div>
+  <div class="options" id="opts-41">
+    <label class="option-label" id="q41-A"><input type="radio" name="q41" value="A"/><span class="oc"></span>A) 0</label>
+    <label class="option-label" id="q41-B"><input type="radio" name="q41" value="B"/><span class="oc"></span>B) Error</label>
+    <label class="option-label" id="q41-C"><input type="radio" name="q41" value="C"/><span class="oc"></span>C) Infinity</label>
+    <label class="option-label" id="q41-D"><input type="radio" name="q41" value="D"/><span class="oc"></span>D) Program Terminates</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-42">
+  <div class="q-num">Question 42 of 50</div>
+  <div class="q-text">What will be the output?</div>
+  <div class="code-block">try:
+   print(int("ABC"))
+except ValueError:
+   print("Invalid")</div>
+  <div class="options" id="opts-42">
+    <label class="option-label" id="q42-A"><input type="radio" name="q42" value="A"/><span class="oc"></span>A) ABC</label>
+    <label class="option-label" id="q42-B"><input type="radio" name="q42" value="B"/><span class="oc"></span>B) Invalid</label>
+    <label class="option-label" id="q42-C"><input type="radio" name="q42" value="C"/><span class="oc"></span>C) 0</label>
+    <label class="option-label" id="q42-D"><input type="radio" name="q42" value="D"/><span class="oc"></span>D) Error Value</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-43">
+  <div class="q-num">Question 43 of 50</div>
+  <div class="q-text">What will be printed?</div>
+  <div class="code-block">f = open("abc.txt","w")
+f.write("Python")
+f.close()
+print("Done")</div>
+  <div class="options" id="opts-43">
+    <label class="option-label" id="q43-A"><input type="radio" name="q43" value="A"/><span class="oc"></span>A) Python</label>
+    <label class="option-label" id="q43-B"><input type="radio" name="q43" value="B"/><span class="oc"></span>B) Done</label>
+    <label class="option-label" id="q43-C"><input type="radio" name="q43" value="C"/><span class="oc"></span>C) Error</label>
+    <label class="option-label" id="q43-D"><input type="radio" name="q43" value="D"/><span class="oc"></span>D) Nothing</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-44">
+  <div class="q-num">Question 44 of 50</div>
+  <div class="q-text">What will be the output?</div>
+  <div class="code-block">f = open("demo.txt","w")
+f.write("Hello")
+f.close()
+
+f = open("demo.txt","r")
+print(f.read())
+f.close()</div>
+  <div class="options" id="opts-44">
+    <label class="option-label" id="q44-A"><input type="radio" name="q44" value="A"/><span class="oc"></span>A) demo.txt</label>
+    <label class="option-label" id="q44-B"><input type="radio" name="q44" value="B"/><span class="oc"></span>B) Hello</label>
+    <label class="option-label" id="q44-C"><input type="radio" name="q44" value="C"/><span class="oc"></span>C) Error</label>
+    <label class="option-label" id="q44-D"><input type="radio" name="q44" value="D"/><span class="oc"></span>D) Blank</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-45">
+  <div class="q-num">Question 45 of 50</div>
+  <div class="q-text">What will be the output?</div>
+  <div class="code-block">stack = []
+stack.append(10)
+stack.append(20)
+print(stack.pop())</div>
+  <div class="options" id="opts-45">
+    <label class="option-label" id="q45-A"><input type="radio" name="q45" value="A"/><span class="oc"></span>A) 10</label>
+    <label class="option-label" id="q45-B"><input type="radio" name="q45" value="B"/><span class="oc"></span>B) 20</label>
+    <label class="option-label" id="q45-C"><input type="radio" name="q45" value="C"/><span class="oc"></span>C) [10]</label>
+    <label class="option-label" id="q45-D"><input type="radio" name="q45" value="D"/><span class="oc"></span>D) Error</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-46">
+  <div class="q-num">Question 46 of 50</div>
+  <div class="q-text">What will be the output?</div>
+  <div class="code-block">stack = [5,10,15]
+stack.pop()
+print(stack)</div>
+  <div class="options" id="opts-46">
+    <label class="option-label" id="q46-A"><input type="radio" name="q46" value="A"/><span class="oc"></span>A) [5, 10]</label>
+    <label class="option-label" id="q46-B"><input type="radio" name="q46" value="B"/><span class="oc"></span>B) [10, 15]</label>
+    <label class="option-label" id="q46-C"><input type="radio" name="q46" value="C"/><span class="oc"></span>C) [15]</label>
+    <label class="option-label" id="q46-D"><input type="radio" name="q46" value="D"/><span class="oc"></span>D) Error</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-47">
+  <div class="q-num">Question 47 of 50</div>
+  <div class="q-text">What will be the output?</div>
+  <div class="code-block">queue = []
+queue.append(10)
+queue.append(20)
+queue.pop(0)
+print(queue)</div>
+  <div class="options" id="opts-47">
+    <label class="option-label" id="q47-A"><input type="radio" name="q47" value="A"/><span class="oc"></span>A) [10]</label>
+    <label class="option-label" id="q47-B"><input type="radio" name="q47" value="B"/><span class="oc"></span>B) [20]</label>
+    <label class="option-label" id="q47-C"><input type="radio" name="q47" value="C"/><span class="oc"></span>C) [10, 20]</label>
+    <label class="option-label" id="q47-D"><input type="radio" name="q47" value="D"/><span class="oc"></span>D) []</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-48">
+  <div class="q-num">Question 48 of 50</div>
+  <div class="q-text">What will be the output?</div>
+  <div class="code-block">queue = [1,2,3]
+print(queue.pop(0))</div>
+  <div class="options" id="opts-48">
+    <label class="option-label" id="q48-A"><input type="radio" name="q48" value="A"/><span class="oc"></span>A) 1</label>
+    <label class="option-label" id="q48-B"><input type="radio" name="q48" value="B"/><span class="oc"></span>B) 2</label>
+    <label class="option-label" id="q48-C"><input type="radio" name="q48" value="C"/><span class="oc"></span>C) 3</label>
+    <label class="option-label" id="q48-D"><input type="radio" name="q48" value="D"/><span class="oc"></span>D) Error</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-49">
+  <div class="q-num">Question 49 of 50</div>
+  <div class="q-text">What will be the output?</div>
+  <div class="code-block">try:
+   x = 5
+   y = 2
+   print(x/y)
+except:
+   print("Error")
+else:
+   print("Success")</div>
+  <div class="options" id="opts-49">
+    <label class="option-label" id="q49-A"><input type="radio" name="q49" value="A"/><span class="oc"></span>A) Error</label>
+    <label class="option-label" id="q49-B"><input type="radio" name="q49" value="B"/><span class="oc"></span>B) Success only</label>
+    <label class="option-label" id="q49-C"><input type="radio" name="q49" value="C"/><span class="oc"></span>C) 2.5 followed by Success</label>
+    <label class="option-label" id="q49-D"><input type="radio" name="q49" value="D"/><span class="oc"></span>D) 5</label>
+  </div>
+</div>
+<div class="qcard" id="qcard-50">
+  <div class="q-num">Question 50 of 50</div>
+  <div class="q-text">What will be the output?</div>
+  <div class="code-block">f = open("test.txt","w")
+f.write("CBSE")
+f.close()
+
+f = open("test.txt","r")
+print(len(f.read()))
+f.close()</div>
+  <div class="options" id="opts-50">
+    <label class="option-label" id="q50-A"><input type="radio" name="q50" value="A"/><span class="oc"></span>A) 3</label>
+    <label class="option-label" id="q50-B"><input type="radio" name="q50" value="B"/><span class="oc"></span>B) 4</label>
+    <label class="option-label" id="q50-C"><input type="radio" name="q50" value="C"/><span class="oc"></span>C) 5</label>
+    <label class="option-label" id="q50-D"><input type="radio" name="q50" value="D"/><span class="oc"></span>D) Error</label>
+  </div>
+</div>
+<div class="sub-wrap">
+  <button type="button" id="submitBtn" onclick="submitQuiz()">&#x1F680; Submit Quiz</button>
+</div>
+</form>
+
+<div id="resultPanel">
+  <div class="r-emoji" id="rEmoji">&#x1F389;</div>
+  <div class="r-title">Quiz Completed!</div>
+  <div class="r-score" id="rScore">0/50</div>
+  <div class="r-sub" id="rSub">Calculating your score...</div>
+  <div class="stats-row">
+    <div class="sbox sc"><div class="sv" id="stC">0</div><div class="sl">&#x2705; Correct</div></div>
+    <div class="sbox sw"><div class="sv" id="stW">0</div><div class="sl">&#x274C; Wrong</div></div>
+    <div class="sbox sk"><div class="sv" id="stS">0</div><div class="sl">&#x23ED;&#xFE0F; Skipped</div></div>
+  </div>
+  <div class="sec-scores" id="secScores"></div>
+  <div class="r-msg" id="rMsg"></div>
+  <button id="retryBtn" onclick="location.reload()">&#x1F504; Retry Quiz</button>
+</div>
+
+<div style="height:40px;"></div>
+<script>
+const answers = {q1:'B',q2:'C',q3:'B',q4:'B',q5:'C',q6:'B',q7:'B',q8:'B',q9:'A',q10:'B',q11:'B',q12:'D',q13:'C',q14:'B',q15:'B',q16:'B',q17:'C',q18:'B',q19:'C',q20:'A',q21:'B',q22:'C',q23:'B',q24:'B',q25:'D',q26:'A',q27:'B',q28:'B',q29:'B',q30:'A',q31:'B',q32:'B',q33:'A',q34:'C',q35:'C',q36:'D',q37:'A',q38:'B',q39:'B',q40:'B',q41:'B',q42:'B',q43:'B',q44:'B',q45:'B',q46:'A',q47:'B',q48:'A',q49:'C',q50:'B'};
+const sectionMap={'A (Exception Handling)':[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],'B (File Handling)':[16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],'C (Stack & Queue)':[31,32,33,34,35,36,37,38,39,40],'D (Code-Based)':[41,42,43,44,45,46,47,48,49,50]};
+let answered={};
+
+document.querySelectorAll('.option-label').forEach(label=>{
+  label.addEventListener('click',function(){
+    const inp=this.querySelector('input');
+    const name=inp.name;
+    document.querySelectorAll('input[name="'+name+'"]').forEach(r=>r.closest('.option-label').classList.remove('selected'));
+    this.classList.add('selected');
+    inp.checked=true;
+    answered[name]=inp.value;
+    updateProgress();
+  });
+});
+
+function updateProgress(){
+  const c=Object.keys(answered).length;
+  const p=Math.round(c/50*100);
+  document.getElementById('progressText').textContent=c+' / 50 answered';
+  document.getElementById('progressPct').textContent=p+'%';
+  document.getElementById('progressFill').style.width=p+'%';
+}
+
+function submitQuiz(){
+  const unanswered=[];
+  for(let i=1;i<=50;i++) if(!answered['q'+i]) unanswered.push(i);
+  if(unanswered.length>0){
+    const msg=unanswered.length<=5?'You skipped question(s): '+unanswered.join(', ')+'. Submit anyway?':'You skipped '+unanswered.length+' questions. Submit anyway?';
+    if(!confirm(msg)) return;
+  }
+  let correct=0,wrong=0,skip=0;
+  const secCorrect={};
+  Object.keys(sectionMap).forEach(s=>secCorrect[s]=0);
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=true;
+  btn.textContent='Submitted!';
+  for(let i=1;i<=50;i++){
+    const q='q'+i;
+    const ca=answers[q];
+    const ua=answered[q];
+    let secName=null;
+    for(const s in sectionMap) if(sectionMap[s].includes(i)){secName=s;break;}
+    document.querySelectorAll('input[name="'+q+'"]').forEach(r=>r.disabled=true);
+    if(!ua){
+      skip++;
+      const el=document.getElementById(q+'-'+ca);
+      if(el) el.classList.add('correct-ans');
+      const b=document.createElement('div');
+      b.className='abadge bs';
+      b.textContent='Skipped - Correct: '+ca;
+      document.getElementById('opts-'+i).after(b);
+    } else if(ua===ca){
+      correct++;
+      if(secName) secCorrect[secName]++;
+      document.getElementById(q+'-'+ua).classList.add('correct-ans');
+      const b=document.createElement('div');
+      b.className='abadge bc';
+      b.textContent='Correct!';
+      document.getElementById('opts-'+i).after(b);
+    } else {
+      wrong++;
+      document.getElementById(q+'-'+ua).classList.add('wrong-ans');
+      const el=document.getElementById(q+'-'+ca);
+      if(el) el.classList.add('correct-ans');
+      const b=document.createElement('div');
+      b.className='abadge bw';
+      b.textContent='Wrong - Correct: '+ca;
+      document.getElementById('opts-'+i).after(b);
+    }
+  }
+  const panel=document.getElementById('resultPanel');
+  panel.style.display='block';
+  const pct=Math.round(correct/50*100);
+  document.getElementById('rScore').textContent=correct+'/50';
+  document.getElementById('stC').textContent=correct;
+  document.getElementById('stW').textContent=wrong;
+  document.getElementById('stS').textContent=skip;
+  document.getElementById('rSub').textContent='You scored '+correct+' out of 50. Percentage: '+pct+'%';
+  let emoji,msg,gc;
+  if(pct>=90){emoji='&#x1F3C6;';msg='Outstanding! Excellent performance!';gc='ga';}
+  else if(pct>=75){emoji='&#x1F947;';msg='Great job! You have a solid understanding.';gc='gb';}
+  else if(pct>=50){emoji='&#x1F44D;';msg='Good effort! Review the topics you missed.';gc='gc';}
+  else{emoji='&#x1F4D6;';msg='Keep practicing! Review all three topics again.';gc='gd';}
+  document.getElementById('rEmoji').innerHTML=emoji;
+  const msgEl=document.getElementById('rMsg');
+  msgEl.textContent=msg;
+  msgEl.className='r-msg '+gc;
+  const secDiv=document.getElementById('secScores');
+  secDiv.innerHTML='';
+  for(const s in sectionMap){
+    const total=sectionMap[s].length;
+    const sc=secCorrect[s];
+    const box=document.createElement('div');
+    box.className='sec-box';
+    box.innerHTML='Section '+s+'<br><span>'+sc+'/'+total+'</span>';
+    secDiv.appendChild(box);
+  }
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
